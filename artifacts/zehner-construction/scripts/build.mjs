@@ -1,5 +1,5 @@
 import { build, createServer } from 'vite';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,25 @@ try {
     await mkdir(dir, { recursive: true });
     await writeFile(resolve(dir, 'index.html'), renderDocument(template, path));
   }
+  // Standalone HTML (including future thank-you pages) must not depend on
+  // mounting React to receive the narrowly scoped public badge stylesheet.
+  const badgeStylesheet = template.match(/<link\b[^>]*href=["'][^"']*netlify-badge\.css["'][^>]*>/)?.[0];
+  if (!badgeStylesheet) throw new Error('Missing public Netlify badge stylesheet in the HTML template.');
+  async function includeBadgeStylesheet(directory) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const path = resolve(directory, entry.name);
+      if (entry.isDirectory()) {
+        await includeBadgeStylesheet(path);
+      } else if (entry.isFile() && entry.name.endsWith('.html')) {
+        const html = await readFile(path, 'utf8');
+        if (!html.includes(badgeStylesheet)) {
+          if (!/<\/head>/i.test(html)) throw new Error(`Cannot add public badge stylesheet: ${path} has no closing head.`);
+          await writeFile(path, html.replace(/<\/head>/i, `${badgeStylesheet}\n</head>`));
+        }
+      }
+    }
+  }
+  await includeBadgeStylesheet(out);
   const siteUrl = process.env.VITE_SITE_URL?.replace(/\/+$/, '');
   const routes = ['/', '/services', '/about', '/contact', ...serviceRoutes];
   if (siteUrl) {

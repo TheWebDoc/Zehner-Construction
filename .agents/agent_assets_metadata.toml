@@ -14,3 +14,17 @@ mtime_ms = 1794424667227
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/bfcaec3d-a780-4140-a252-fc96012cf4b0/54c57210-5ac6-432e-ba90-e7364dd69800"
 storage_version_token = "1794424672395229"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "H1G5X8PiNA_-fFsISCuw4"
+uri = "file://generated-artifacts/zehner-construction-netlify-badge-hidden.zip"
+type = "unspecified"
+title = "Zehner Construction — Netlify ZIP with Badge Override"
+description = "Updated static deployment ZIP with index.html at its root. Includes the exact public badge-only CSS, all service pages, and existing Netlify Forms support. Upload to Netlify to apply the change."
+logical_id = "86d7a0a5-00ec-4f55-abf4-7095ebac58ef"
+content_hash = "sha256:47a10e5f0a4ad93aefdec258e5a7fbc6c808b2b153eb30240f55deaa1e9c3f94"
+size = 3089839
+mtime_ms = 1794436237171
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/86d7a0a5-00ec-4f55-abf4-7095ebac58ef/5d2f7850-d1c2-4259-b94c-3c51f1985679"
+storage_version_token = "1794436270103781"
+content_type = "application/octet-stream"

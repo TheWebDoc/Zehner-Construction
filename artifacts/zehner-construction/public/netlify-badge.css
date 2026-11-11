@@ -1,0 +1,7 @@
+/* Public branding iframe only; leave the owner toolbar and other embeds alone.
+   Verified against the live injected markup. Netlify may change it in future. */
+iframe#nl-badge-frame[title="Powered by Netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

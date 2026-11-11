@@ -1,5 +1,23 @@
 # Netlify deployment and quote forms
 
+## Public Netlify branding badge
+
+`public/netlify-badge.css` hides only
+`iframe#nl-badge-frame[title="Powered by Netlify"]`. The exact iframe ID and title
+were inspected on the live site before adding the override. The shared HTML
+template loads this stylesheet, and the build ensures every emitted HTML page
+includes it, including standalone HTML pages added later.
+
+This is a local visual override, not an official Netlify setting or a permanent
+guarantee. Netlify can change its injected markup. Netlify's current documentation
+describes an owner badge toggle; the live Free-tier script disables visitor
+dismissal. This stylesheet does not change either account/plan settings or the
+injected script. It does not target the private owner toolbar, other iframes,
+analytics, forms, or contact buttons.
+
+For manual deployment, upload the new built ZIP. The production site is not
+updated merely by preparing that ZIP. Check the live pages after deployment.
+
 Both visible quote forms submit to Netlify Forms under the single form name `contact`. No Replit backend, database, API key, or separate email provider is required for these forms on Netlify.
 
 ## Build
