@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ocoId4aEyo_wfIJUi04yQ"
+uri = "file://generated-artifacts/zehner-construction-netlify.zip"
+type = "unspecified"
+title = "Zehner Construction — Netlify Website ZIP"
+description = "Built website ready for Netlify upload, including all eight service pages, images, routing, and contact form detection markup."
+logical_id = "bfcaec3d-a780-4140-a252-fc96012cf4b0"
+content_hash = "sha256:b2b5f30755f1763740524c1eddcd34da979b955dc15a58fe1caca9a396fbff1c"
+size = 3089425
+mtime_ms = 1794424667227
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/bfcaec3d-a780-4140-a252-fc96012cf4b0/54c57210-5ac6-432e-ba90-e7364dd69800"
+storage_version_token = "1794424672395229"
+content_type = "application/octet-stream"
