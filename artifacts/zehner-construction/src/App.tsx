@@ -5,18 +5,20 @@ import Home from '@/pages/Home';
 import Services from '@/pages/Services';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
+import ServiceDetail from '@/pages/ServiceDetail';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string } = {}) {
   return (
     <QueryClientProvider client={queryClient}>
-      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
         <Layout>
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/services" component={Services} />
+            <Route path="/services/:slug">{(params) => <ServiceDetail slug={params.slug} />}</Route>
             <Route path="/about" component={About} />
             <Route path="/contact" component={Contact} />
             <Route component={NotFound} />

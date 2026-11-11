@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { IMG, PHONE, TEL, type Service } from './data';
+import { servicePages } from './service-pages';
+import { publicUrl, serviceStructuredData } from './seo';
 
 export function useQuote() {
   const [, nav] = useLocation();
@@ -17,17 +19,36 @@ export function QuoteBtn({ service, children, className = 'btn btn-cu', testId }
 }
 
 export function useMeta(title: string, desc: string) {
+  const [path] = useLocation();
   useEffect(() => {
     document.title = title;
     let m = document.querySelector('meta[name=description]');
     if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
     m.setAttribute('content', desc);
-    for (const [property, content] of [['og:title', title], ['og:description', desc]]) {
-      let tag = document.querySelector(`meta[property="${property}"]`);
-      if (!tag) { tag = document.createElement('meta'); tag.setAttribute('property', property); document.head.appendChild(tag); }
+    for (const [property, content] of [['og:title', title], ['og:description', desc], ['twitter:title', title], ['twitter:description', desc]]) {
+      const attribute = property.startsWith('twitter:') ? 'name' : 'property';
+      let tag = document.querySelector(`meta[${attribute}="${property}"]`);
+      if (!tag) { tag = document.createElement('meta'); tag.setAttribute(attribute, property); document.head.appendChild(tag); }
       tag.setAttribute('content', content);
     }
-  }, [title, desc]);
+    const url = publicUrl(path === '/' ? '/' : path.replace(/\/$/, ''));
+    if (url) {
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel', 'canonical'); document.head.appendChild(canonical); }
+      canonical.setAttribute('href', url);
+      let ogUrl = document.querySelector('meta[property="og:url"]');
+      if (!ogUrl) { ogUrl = document.createElement('meta'); ogUrl.setAttribute('property', 'og:url'); document.head.appendChild(ogUrl); }
+      ogUrl.setAttribute('content', url);
+    }
+    const service = servicePages.find(page => path.replace(/\/$/, '') === `/services/${page.slug}`);
+    let schema = document.getElementById('service-schema');
+    if (service) {
+      if (!schema) { schema = document.createElement('script'); schema.id = 'service-schema'; schema.setAttribute('type', 'application/ld+json'); document.head.appendChild(schema); }
+      schema.textContent = JSON.stringify(serviceStructuredData(service.heading, service.description, path));
+    } else {
+      schema?.remove();
+    }
+  }, [title, desc, path]);
 }
 
 function useReveal(loc: string) {
@@ -79,6 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div><img src={IMG('logo')} alt="Zehner Construction Solutions" /><p style={{ maxWidth: '20rem' }}>Home renovations, custom carpentry, decks, roofing, fencing, and property maintenance. Kelowna and the Okanagan Valley.</p>
             <QuoteBtn className="textlink" testId="button-quote-footer">Request a Quote <ArrowRight size={12} /></QuoteBtn></div>
           <div><p className="eyebrow">Navigation</p>{links.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</div>
+          <div><p className="eyebrow">Services</p>{servicePages.map((p) => <Link key={p.slug} href={`/services/${p.slug}`} data-testid={`link-footer-${p.slug}`}>{p.name}</Link>)}</div>
           <div><p className="eyebrow">Contact</p>
             <a href={TEL}>{PHONE}</a>
             <a href="mailto:zehnerconstructionsolutions@zehnerconstruction.ca">zehnerconstructionsolutions@zehnerconstruction.ca</a>
@@ -91,11 +113,11 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export function CtaBand({ eyebrow, title, text, label }: { eyebrow: string; title: string; text: string; label: string }) {
+export function CtaBand({ eyebrow, title, text, label, service }: { eyebrow: string; title: string; text: string; label: string; service?: Service }) {
   return (
     <section className="sec card"><div className="wrap cta-grid">
       <div><p className="eyebrow reveal" style={{ marginBottom: '2rem' }}>{eyebrow}</p><h2 className="h huge reveal">{title}</h2><p className="lead reveal" style={{ maxWidth: '36rem', margin: 0 }}>{text}</p></div>
-      <div className="reveal"><QuoteBtn className="btn btn-cu btn-lg" testId="button-quote-band">{label} <ArrowRight size={13} /></QuoteBtn><a href={TEL} className="textlink" style={{ color: 'rgba(245,245,245,.6)' }}>or call {PHONE}</a></div>
+      <div className="reveal"><QuoteBtn service={service} className="btn btn-cu btn-lg" testId="button-quote-band">{label} <ArrowRight size={13} /></QuoteBtn><a href={TEL} className="textlink" style={{ color: 'rgba(245,245,245,.6)' }}>or call {PHONE}</a></div>
     </div></section>
   );
 }

@@ -33,6 +33,19 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    {
+      name: 'service-page-seo-preview',
+      apply: 'serve',
+      transformIndexHtml: {
+        order: 'post',
+        async handler(html, context) {
+          const pathname = (context.originalUrl ?? context.path).split('?')[0];
+          if (!context.server || !pathname.startsWith('/services/')) return html;
+          const { renderDocument } = await context.server.ssrLoadModule('/src/entry-server.tsx');
+          return renderDocument(html, pathname);
+        },
+      },
+    },
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [

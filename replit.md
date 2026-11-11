@@ -27,16 +27,22 @@ A client-authorized recreation of Zehner Construction Solutions' marketing websi
 - `lib/api-spec/openapi.yaml` — inquiry submission contract
 - `lib/db/src/schema/quote-requests.ts` — stored project inquiries
 - `artifacts/api-server/src/routes/quote-requests.ts` — validation and inquiry submission
+- `artifacts/zehner-construction/src/site/service-pages.ts` — individual Kelowna service page content and metadata
+- `artifacts/zehner-construction/scripts/build.mjs` — production service-page prerendering
 
 ## Architecture decisions
 
 - Preserve the original client's branding, imagery, copy, and page structure rather than redesigning it.
 - Quote requests are stored in PostgreSQL. No email delivery provider is connected; do not claim notifications were delivered.
 - Inquiries are private; there is intentionally no unauthenticated endpoint listing submissions.
+- Individual service pages are prerendered at build time so local SEO content, metadata, and structured data are readable without JavaScript. Preserve this build pipeline when changing service routes.
+- Configure `VITE_SITE_URL` to the verified final HTTPS production origin before publishing for canonical URLs and sitemap generation. Do not use the private development URL or assume the original client's domain has been connected to this recreation.
 
 ## Product
 
 Home, services, about, and contact pages for residential construction in Kelowna and the Okanagan Valley. The quote form collects name, phone, email, service selection, and an optional message.
+
+Eight individual service pages cover home renovations, kitchens, bathrooms, custom carpentry, decks, fencing and gates, roofing and exterior work, and property maintenance. Each includes Kelowna-focused content, planning advice, FAQs, related service links, and service-specific quote actions.
 
 ## User preferences
 

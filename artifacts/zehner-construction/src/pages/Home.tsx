@@ -4,10 +4,10 @@ import { IMG, TEL, PHONE, type Service } from '@/site/data';
 import { CtaBand, QuoteBtn, useMeta, useQuote } from '@/site/Layout';
 import { QuoteForm } from '@/site/QuoteForm';
 
-const items: { img: string; alt: string; t: string; d: string; s: Service; cta: string }[] = [
-  { img: 'service-construction', alt: 'Home Renovations', t: 'Home Renovations', d: 'Complete interior renovations including kitchens, bathrooms, and living spaces. We manage the full scope — from demolition through to the finished result.', s: 'Home Renovation', cta: 'Quote my renovation' },
-  { img: 'service-carpentry', alt: 'Custom Carpentry & Furniture', t: 'Custom Carpentry & Furniture', d: 'Handcrafted dining tables, custom cabinetry, built-ins, countertops, and finish carpentry. Designed to your specifications and built to last a lifetime.', s: 'Custom Carpentry / Furniture', cta: 'Quote custom carpentry' },
-  { img: 'service-renovation', alt: 'Bathrooms & Wet Areas', t: 'Bathrooms & Wet Areas', d: 'Bathroom renovations with quality tile, custom vanities, glass showers, and premium fixtures. Functional spaces that feel refined.', s: 'Bathroom Renovation', cta: 'Quote my bathroom' },
+const items: { img: string; alt: string; t: string; d: string; s: Service; cta: string; href: string; more: string }[] = [
+  { img: 'service-construction', alt: 'Home Renovations', t: 'Home Renovations', d: 'Complete interior renovations including kitchens, bathrooms, and living spaces. We manage the full scope — from demolition through to the finished result.', s: 'Home Renovation', cta: 'Quote my renovation', href: '/services/home-renovations', more: 'Home renovation guide' },
+  { img: 'service-carpentry', alt: 'Custom Carpentry & Furniture', t: 'Custom Carpentry & Furniture', d: 'Handcrafted dining tables, custom cabinetry, built-ins, countertops, and finish carpentry. Designed to your specifications and built to last a lifetime.', s: 'Custom Carpentry / Furniture', cta: 'Quote custom carpentry', href: '/services/custom-carpentry', more: 'Custom carpentry details' },
+  { img: 'service-renovation', alt: 'Bathrooms & Wet Areas', t: 'Bathrooms & Wet Areas', d: 'Bathroom renovations with quality tile, custom vanities, glass showers, and premium fixtures. Functional spaces that feel refined.', s: 'Bathroom Renovation', cta: 'Quote my bathroom', href: '/services/bathroom-renovations', more: 'Bathroom renovation guide' },
 ];
 
 export default function Home() {
@@ -50,7 +50,7 @@ export default function Home() {
             <div className="svc-img reveal"><img src={IMG(it.img)} alt={it.alt} loading="lazy" width={900} height={675} /></div>
             <div className="svc-txt reveal">
               <p className="num">0{i + 1}</p><h3>{it.t}</h3><p>{it.d}</p>
-              <div><QuoteBtn service={it.s} className="textlink" testId={`button-quote-${it.img}`}>{it.cta} <ArrowRight size={12} /></QuoteBtn></div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem 2.5rem' }}><QuoteBtn service={it.s} className="textlink" testId={`button-quote-${it.img}`}>{it.cta} <ArrowRight size={12} /></QuoteBtn><Link href={it.href} className="textlink" style={{ color: 'rgba(245,245,245,.6)' }} data-testid={`link-detail-${it.img}`}>{it.more} <ArrowRight size={12} /></Link></div>
             </div>
           </div>
         ))}
