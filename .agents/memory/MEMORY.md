@@ -1,1 +1,2 @@
 - [Search marketing strategy](search-marketing-strategy.md) — User plans SEO in month one, then a transition into AEO.
+- [Netlify deployment intent](netlify-deployment.md) — User will handle Netlify setup; shared form workflow as information, not an instruction to implement.
