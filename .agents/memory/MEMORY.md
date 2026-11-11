@@ -1,0 +1,1 @@
+- [Search marketing strategy](search-marketing-strategy.md) — User plans SEO in month one, then a transition into AEO.
