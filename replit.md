@@ -33,7 +33,8 @@ A client-authorized recreation of Zehner Construction Solutions' marketing websi
 ## Architecture decisions
 
 - Preserve the original client's branding, imagery, copy, and page structure rather than redesigning it.
-- Quote requests are stored in PostgreSQL. No email delivery provider is connected; do not claim notifications were delivered.
+- Website quote forms submit URL-encoded data directly to Netlify Forms as `contact`. The user handles Netlify form detection, deployment, and email notifications. See `artifacts/zehner-construction/NETLIFY.md`.
+- The former API inquiry route and PostgreSQL table remain intact for historical data, but the public forms no longer use them. Do not claim notifications were delivered just because a form submission succeeded.
 - Inquiries are private; there is intentionally no unauthenticated endpoint listing submissions.
 - Individual service pages are prerendered at build time so local SEO content, metadata, and structured data are readable without JavaScript. Preserve this build pipeline when changing service routes.
 - Configure `VITE_SITE_URL` to the verified final HTTPS production origin before publishing for canonical URLs and sitemap generation. Do not use the private development URL or assume the original client's domain has been connected to this recreation.

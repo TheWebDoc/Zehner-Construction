@@ -7,4 +7,6 @@ The user intends to deploy this website on Netlify and configure Netlify Forms d
 
 **Why:** The user shared their intended workflow, then clarified "I'll set it up in Netlify" and "I'm just letting you know."
 
-**How to apply:** Treat this as deployment context, not permission to change forms, produce a deployment ZIP, or deploy. A future request to prepare Netlify compatibility should preserve the requested form name and let the user handle account setup.
+The user subsequently requested: "update everything for Netlify forms so when it's live I can go into Netlify and set it up."
+
+**How to apply:** Prepare Netlify-compatible forms under the requested name `contact`; let the user handle Netlify account setup, deployment, and notifications. Do not create ZIPs automatically or deploy on their behalf.

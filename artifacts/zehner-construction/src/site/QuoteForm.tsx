@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { useSubmitQuoteRequest, type QuoteRequestReceipt } from '@workspace/api-client-react';
 import { SERVICES, PHONE, TEL, type Service } from './data';
+import { submitContactForm } from './netlify-forms';
 
 type Errors = Partial<Record<'fullName' | 'phone' | 'email' | 'service', string>>;
 
 export function QuoteForm({ initialService, title = 'Request a Quote', sub = "Tell us about your project. Fill out the form and we'll be in touch within one business day." }: { initialService?: Service; title?: string; sub?: string }) {
   const [v, setV] = useState({ fullName: '', phone: '', email: '', service: (initialService ?? '') as Service | '', message: '', website: '' });
   const [errors, setErrors] = useState<Errors>({});
-  const [receipt, setReceipt] = useState<QuoteRequestReceipt | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
-  const submit = useSubmitQuoteRequest();
+  const inFlight = useRef(false);
+
+  useEffect(() => {
+    if (submitted) boxRef.current?.focus();
+  }, [submitted]);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -41,39 +46,36 @@ export function QuoteForm({ initialService, title = 'Request a Quote', sub = "Te
 
   async function onSubmit(ev: FormEvent) {
     ev.preventDefault();
+    if (inFlight.current) return;
     setFailure(null);
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
-      (boxRef.current?.querySelector('[aria-invalid=true]') as HTMLElement | null)?.focus();
+      const ids = { fullName: 'q-name', phone: 'q-phone', email: 'q-email', service: 'q-service' };
+      document.getElementById(ids[Object.keys(e)[0] as keyof Errors])?.focus();
       return;
     }
+    inFlight.current = true;
+    setIsSubmitting(true);
     try {
-      const r = await submit.mutateAsync({
-        data: {
-          fullName: v.fullName.trim(), phone: v.phone.trim(), email: v.email.trim(), service: v.service as Service,
-          ...(v.message.trim() ? { message: v.message.trim() } : {}),
-          ...(v.website ? { website: v.website } : {}),
-        },
-      });
-      setReceipt(r);
+      await submitContactForm(v);
+      setSubmitted(true);
     } catch (err) {
-      const status = (err as { status?: number })?.status;
-      setFailure(status && status >= 400 && status < 500
-        ? 'Some details could not be accepted. Please check your entries and try again.'
-        : 'We could not save your request just now. Please try again in a moment.');
+      setFailure(err instanceof Error ? err.message : 'We could not confirm your submission. Please try again or call us directly.');
+    } finally {
+      inFlight.current = false;
+      setIsSubmitting(false);
     }
   }
 
-  if (receipt) {
+  if (submitted) {
     return (
-      <div className="qform done" ref={boxRef} id="quote" role="status" data-testid="status-quote-success">
+      <div className="qform done" ref={boxRef} id="quote" role="status" tabIndex={-1} data-testid="status-quote-success">
         <p className="eyebrow" style={{ color: 'var(--cu)', display: 'flex', gap: 8, alignItems: 'center' }}><Check size={14} /> Request received</p>
         <h2>Thank you, {v.fullName.split(' ')[0]}.</h2>
-        <p>Your project inquiry has been saved. Your reference number is:</p>
-        <div className="ref" data-testid="text-reference">{receipt.reference}</div>
-        <p>Keep this reference handy. If your project is time-sensitive, call us at <a href={TEL} style={{ color: 'var(--cu)' }}>{PHONE}</a>.</p>
-        <button className="textlink" style={{ marginTop: '1rem' }} onClick={() => { setReceipt(null); setV({ fullName: '', phone: '', email: '', service: '', message: '', website: '' }); submit.reset(); }} data-testid="button-new-request">Send another request</button>
+        <p>Your project inquiry has been submitted. We'll be in touch within one business day.</p>
+        <p>If your project is time-sensitive, call us at <a href={TEL} style={{ color: 'var(--cu)' }}>{PHONE}</a>.</p>
+        <button className="textlink" style={{ marginTop: '1rem' }} onClick={() => { setSubmitted(false); setFailure(null); setErrors({}); setV({ fullName: '', phone: '', email: '', service: '', message: '', website: '' }); }} data-testid="button-new-request">Send another request</button>
       </div>
     );
   }
@@ -84,26 +86,28 @@ export function QuoteForm({ initialService, title = 'Request a Quote', sub = "Te
       <p className="eyebrow">Free estimate</p>
       <h2>{title}</h2>
       <p className="sub">{sub}</p>
-      <form onSubmit={onSubmit} noValidate>
+      <form name="contact" method="POST" action={import.meta.env.BASE_URL} data-netlify="true" data-netlify-honeypot="website" onSubmit={onSubmit} noValidate aria-busy={isSubmitting}>
+        <input type="hidden" name="form-name" value="contact" />
+        {import.meta.env.DEV && <p className="note" style={{ marginBottom: '1rem' }}>Preview only: submissions activate when deployed to Netlify with form detection enabled.</p>}
         {failure && <div className="alert" role="alert" data-testid="status-quote-error">{failure} You can also call <a href={TEL}>{PHONE}</a>.</div>}
         <div className="fld"><label htmlFor="q-name">Full Name *</label>
-          <input ref={nameRef} id="q-name" autoComplete="name" value={v.fullName} onChange={set('fullName')} maxLength={120} aria-invalid={!!errors.fullName} aria-describedby="fullName-err" data-testid="input-fullname" />{err('fullName')}</div>
+          <input ref={nameRef} id="q-name" name="fullName" required autoComplete="name" value={v.fullName} onChange={set('fullName')} maxLength={120} aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? 'fullName-err' : undefined} data-testid="input-fullname" />{err('fullName')}</div>
         <div className="row2">
           <div className="fld"><label htmlFor="q-phone">Phone *</label>
-            <input id="q-phone" type="tel" autoComplete="tel" value={v.phone} onChange={set('phone')} maxLength={40} aria-invalid={!!errors.phone} aria-describedby="phone-err" data-testid="input-phone" />{err('phone')}</div>
+            <input id="q-phone" name="phone" required type="tel" autoComplete="tel" value={v.phone} onChange={set('phone')} maxLength={40} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'phone-err' : undefined} data-testid="input-phone" />{err('phone')}</div>
           <div className="fld"><label htmlFor="q-email">Email *</label>
-            <input id="q-email" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={254} aria-invalid={!!errors.email} aria-describedby="email-err" data-testid="input-email" />{err('email')}</div>
+            <input id="q-email" name="email" required type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={254} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-err' : undefined} data-testid="input-email" />{err('email')}</div>
         </div>
         <div className="fld"><label htmlFor="q-service">Project Type *</label>
-          <select id="q-service" value={v.service} onChange={set('service')} aria-invalid={!!errors.service} aria-describedby="service-err" data-testid="select-service">
+          <select id="q-service" name="service" required value={v.service} onChange={set('service')} aria-invalid={!!errors.service} aria-describedby={errors.service ? 'service-err' : undefined} data-testid="select-service">
             <option value="" disabled>Select a service…</option>
             {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>{err('service')}</div>
         <div className="fld"><label htmlFor="q-msg">Tell us about your project <i>(optional)</i></label>
-          <textarea id="q-msg" rows={3} value={v.message} onChange={set('message')} maxLength={5000} data-testid="input-message" /></div>
-        <div className="hp" aria-hidden="true"><label htmlFor="q-web">Website</label><input id="q-web" tabIndex={-1} autoComplete="off" value={v.website} onChange={set('website')} /></div>
-        <button className="btn btn-cu" type="submit" disabled={submit.isPending} data-testid="button-submit-quote">
-          {submit.isPending ? <><span className="spin" /> Sending…</> : <>Send Request <ArrowRight size={13} /></>}
+          <textarea id="q-msg" name="message" rows={3} value={v.message} onChange={set('message')} maxLength={5000} data-testid="input-message" /></div>
+        <div className="hp" aria-hidden="true"><label htmlFor="q-web">Website</label><input id="q-web" name="website" tabIndex={-1} autoComplete="off" value={v.website} onChange={set('website')} /></div>
+        <button className="btn btn-cu" type="submit" disabled={isSubmitting} data-testid="button-submit-quote">
+          {isSubmitting ? <><span className="spin" /> Sending…</> : <>Send Request <ArrowRight size={13} /></>}
         </button>
         <p className="note">Prefer to talk? Call <a href={TEL}>{PHONE}</a></p>
       </form>
