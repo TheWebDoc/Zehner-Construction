@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Zehner Construction Solutions"
+description = "A faithful recreation of Zehner Construction Solutions’ website with prominent project calls to action and a hero quote-request form for Kelowna and Okanagan homeowners."
+version = "1.0.0"
+id = "artifacts/zehner-construction"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24044
+
+[services.development]
+run = "pnpm --filter @workspace/zehner-construction run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/zehner-construction", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/zehner-construction/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24044"
+BASE_PATH = "/"

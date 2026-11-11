@@ -11,6 +11,27 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /quote-requests:
+    post:
+      operationId: submitQuoteRequest
+      summary: Save a residential project inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequestInput"
+      responses:
+        "201":
+          description: Inquiry saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRequestReceipt"
+        "400":
+          description: Invalid inquiry
+        "429":
+          description: Too many inquiries
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +47,39 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    QuoteRequestInput:
+      type: object
+      required: [fullName, phone, email, service]
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 7
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        service:
+          type: string
+          enum: [Home Renovation, Kitchen Renovation, Bathroom Renovation, Custom Carpentry / Furniture, Deck Construction, Fencing & Gates, Roofing, Repairs & Maintenance, Other]
+        message:
+          type: string
+          maxLength: 5000
+        website:
+          type: string
+          maxLength: 0
+    QuoteRequestReceipt:
+      type: object
+      required: [reference, message]
+      properties:
+        reference:
+          type: string
+        message:
+          type: string
     HealthStatus:
       type: object
       properties:
