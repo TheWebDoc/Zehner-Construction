@@ -42,3 +42,17 @@ mtime_ms = 1794533177008
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/fb7cd1b7-2389-48c8-9370-e1c8942a2062/62edfff3-2ee3-436f-95e1-7c2b65c474f6"
 storage_version_token = "1794533181918245"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "M-ZuVWriKSz5aGRoyQxlQ"
+uri = "file://generated-artifacts/zehner-construction-netlify-with-blog.zip"
+type = "unspecified"
+title = "Zehner Construction — Netlify Deployment ZIP"
+description = "Latest website with all 14 pages, the new blog and planning guide, SEO fixes, Netlify Forms, Google verification, and the targeted badge override. index.html is at the ZIP root."
+logical_id = "b9df104d-a2b7-4000-8c81-d6d16cbcde52"
+content_hash = "sha256:af166a1330096c509b65649af6a4851aa9ffff740eb63c2d438ecd4545dd0d24"
+size = 3126782
+mtime_ms = 1794539162844
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/b9df104d-a2b7-4000-8c81-d6d16cbcde52/66d13886-47da-44ff-89df-29120f5f15eb"
+storage_version_token = "1794539167884026"
+content_type = "application/octet-stream"
