@@ -28,3 +28,17 @@ mtime_ms = 1794436237171
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/86d7a0a5-00ec-4f55-abf4-7095ebac58ef/64d7295f-7189-4495-807c-24e2bcdedef5"
 storage_version_token = "1794436439154829"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "bzPyeP0wcxMxlRcCdktGs"
+uri = "file://generated-artifacts/zehner-construction-netlify-google-verification.zip"
+type = "unspecified"
+title = "Zehner Construction — Updated Netlify ZIP"
+description = "Includes Google Search Console verification, the badge-hiding rule, all service pages, and Netlify Forms. index.html and the Google verification file are at the ZIP root."
+logical_id = "fb7cd1b7-2389-48c8-9370-e1c8942a2062"
+content_hash = "sha256:075c2fb36c9418274be6a6d8854001da6b4f40c827f3ba3ec2ab682045b16e3f"
+size = 3090041
+mtime_ms = 1794533177008
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:20274720-ae3f-458b-937d-958c7b82a508/fb7cd1b7-2389-48c8-9370-e1c8942a2062/62edfff3-2ee3-436f-95e1-7c2b65c474f6"
+storage_version_token = "1794533181918245"
+content_type = "application/octet-stream"
