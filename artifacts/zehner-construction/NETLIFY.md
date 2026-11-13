@@ -24,7 +24,7 @@ Both visible quote forms submit to Netlify Forms under the single form name `con
 
 Use the existing managed website build, or run the website package's `build` command with its required `PORT` and `BASE_PATH` configuration. The completed static website is in `artifacts/zehner-construction/dist/public`. Deploy that directory's contents, not the source code. Its `index.html` must be at the deployment root.
 
-The build prerenders all 12 public pages: Home, Services, About, Contact, and eight service detail pages. Each has its own HTML file with content, one H1, and a matching canonical without requiring JavaScript. The build always generates `sitemap.xml` and advertises it in `robots.txt`. The confirmed production domain is `https://zehnerconstruction.ca`; `VITE_SITE_URL` can override it if the production domain changes. `_redirects` provides browser-history routing for other URLs without overriding the existing static files. A hidden HTML form in `index.html` lets Netlify discover every field before the JavaScript forms render.
+The build prerenders all public pages: Home, Services, About, Contact, eight service detail pages, the Blog index, and every blog article (14 pages with the first article). Each has its own HTML file with content, one H1, and a matching canonical without requiring JavaScript. The build always generates `sitemap.xml` and advertises it in `robots.txt`. The confirmed production domain is `https://zehnerconstruction.ca`; `VITE_SITE_URL` can override it if the production domain changes. `_redirects` provides browser-history routing for other URLs without overriding the existing static files. A hidden HTML form in `index.html` lets Netlify discover every field before the JavaScript forms render.
 
 ## Set up in Netlify
 

@@ -107,6 +107,9 @@ export default function ServiceDetail({ slug }: { slug: string }) {
             </Link>
           ))}
           <Link href="/services" className="textlink" data-testid="link-related-all">View all services <ArrowRight size={12} /></Link>
+          {slug === 'home-renovations' && (
+            <Link href="/blog/home-renovations-kelowna-planning-guide" className="textlink">Read our Kelowna home renovation planning guide <ArrowRight size={12} /></Link>
+          )}
         </div>
       </div></section>
 

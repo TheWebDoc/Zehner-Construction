@@ -72,7 +72,7 @@ export function Layout({ children }: { children: ReactNode }) {
     f(); window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  const links = [['/services', 'Services'], ['/about', 'About'], ['/contact', 'Contact']];
+  const links = [['/services', 'Services'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']];
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
@@ -80,7 +80,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="wrap">
           <Link href="/" className="logo" data-testid="link-home"><img src={IMG('logo')} alt="Zehner Construction Solutions" /></Link>
           <nav className="nav" aria-label="Main navigation">
-            {links.map(([h, l]) => <Link key={h} href={h} className={loc === h ? 'on' : ''} data-testid={`link-nav-${l.toLowerCase()}`}>{l}</Link>)}
+            {links.map(([h, l]) => <Link key={h} href={h} className={loc === h || loc.startsWith(`${h}/`) ? 'on' : ''} data-testid={`link-nav-${l.toLowerCase()}`}>{l}</Link>)}
             <a href={TEL} className="pill" data-testid="link-phone-header">{PHONE}</a>
             <a href="#quote" className="pill cu" onClick={(e) => { e.preventDefault(); go(); }} data-testid="link-quote-header">Get a Quote</a>
           </nav>

@@ -1,7 +1,9 @@
 import { homePageSeo } from './home-page';
+import { blogIndexSeo } from './blog-posts';
 
 export const pageMeta: Record<string, { title: string; description: string }> = {
   '/': homePageSeo,
+  '/blog': blogIndexSeo,
   '/services': {
     title: 'Services — Renovations, Carpentry, Decks & Roofing | Zehner Construction',
     description: 'Home renovations, custom carpentry and furniture, decks and fencing, roofing and exterior, and repairs and property maintenance in Kelowna and the Okanagan.',
