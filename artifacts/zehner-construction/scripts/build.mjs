@@ -27,6 +27,10 @@ try {
         await includeBadgeStylesheet(path);
       } else if (entry.isFile() && entry.name.endsWith('.html')) {
         const html = await readFile(path, 'utf8');
+        // Search Console verification files are machine-readable tokens, not
+        // website pages. Preserve their contents without injecting styling.
+        if (/^google[a-f0-9]+\.html$/.test(entry.name) &&
+            html.trim() === `google-site-verification: ${entry.name}`) continue;
         if (!html.includes(badgeStylesheet)) {
           if (!/<\/head>/i.test(html)) throw new Error(`Cannot add public badge stylesheet: ${path} has no closing head.`);
           await writeFile(path, html.replace(/<\/head>/i, `${badgeStylesheet}\n</head>`));
