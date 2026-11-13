@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
 import { type Service } from '@/site/data';
 import { CtaBand, QuoteBtn, useMeta } from '@/site/Layout';
+import { pageMeta } from '@/site/page-meta';
 
 const S: { t: string; short: string; long: string; list: string[]; s: Service; links: [string, string][] }[] = [
   { t: 'Home Renovations', s: 'Home Renovation', short: 'Kitchen and bathroom renovations, interior upgrades, and general residential improvements.', long: "We handle full-scope residential renovations — kitchens, bathrooms, living spaces, and everything in between. Whether you're updating a single room or transforming your entire home, we bring the same level of care and craftsmanship to every project.", list: ['Kitchen renovations', 'Bathroom renovations', 'Living space upgrades', 'Interior improvements', 'Full home renovations'], links: [['home-renovations', 'Home renovations in Kelowna'], ['kitchen-renovations', 'Kitchen renovations in Kelowna'], ['bathroom-renovations', 'Bathroom renovations in Kelowna']] },
@@ -12,12 +13,12 @@ const S: { t: string; short: string; long: string; list: string[]; s: Service; l
 ];
 
 export default function Services() {
-  useMeta('Services — Renovations, Carpentry, Decks & Roofing | Zehner Construction', 'Home renovations, custom carpentry and furniture, decks and fencing, roofing and exterior, and repairs and property maintenance in Kelowna and the Okanagan.');
+  useMeta(pageMeta['/services'].title, pageMeta['/services'].description);
   return (
     <>
       <section className="phead"><div className="wrap">
         <div className="bar rise" /><p className="eyebrow rise">What we do</p>
-        <h1 className="rise d1">Built for the way you live.</h1>
+        <h1 className="rise d1">Residential Construction Services in Kelowna</h1>
         <p className="lead rise d2">From full home renovations to custom furniture and ongoing property maintenance, we bring skilled hands and careful attention to every project.</p>
         <div className="rise d3" style={{ marginTop: '2.5rem' }}><QuoteBtn testId="button-quote-services-top">Request a Quote <ArrowRight size={13} /></QuoteBtn></div>
       </div></section>

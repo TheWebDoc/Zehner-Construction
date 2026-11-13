@@ -1,4 +1,5 @@
-export const siteUrl = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, '');
+// The client-provided SEO package confirms this production domain.
+export const siteUrl = (import.meta.env.VITE_SITE_URL ?? 'https://zehnerconstruction.ca').replace(/\/+$/, '');
 
 export function publicUrl(path: string): string | undefined {
   if (!siteUrl) return undefined;

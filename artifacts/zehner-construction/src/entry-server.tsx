@@ -2,16 +2,21 @@ import { renderToString } from 'react-dom/server';
 import App from './App';
 import { servicePages } from './site/service-pages';
 import { publicUrl, serviceStructuredData } from './site/seo';
+import { pageMeta } from './site/page-meta';
+
+export { siteUrl } from './site/seo';
 
 const escape = (value: string) => value.replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]!));
 
 export const serviceRoutes = servicePages.map((page) => `/services/${page.slug}`);
+export const publicRoutes = [...Object.keys(pageMeta), ...serviceRoutes];
 
 export function renderDocument(template: string, pathname: string) {
-  const path = pathname.replace(/\/$/, '');
-  const page = servicePages.find((item) => `/services/${item.slug}` === path);
+  const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+  const servicePage = servicePages.find((item) => `/services/${item.slug}` === path);
+  const page = pageMeta[path] ?? servicePage;
   if (!page) return template;
   const canonical = publicUrl(path);
   const title = escape(page.title);
@@ -20,15 +25,17 @@ export function renderDocument(template: string, pathname: string) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${description}" />`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`)
-    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}" />`);
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}" />`)
+    .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${title}" />`)
+    .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${description}" />`);
   const extra = [
-    `<meta name="twitter:title" content="${title}" />`,
-    `<meta name="twitter:description" content="${description}" />`,
     ...(canonical ? [
       `<link rel="canonical" href="${escape(canonical)}" />`,
       `<meta property="og:url" content="${escape(canonical)}" />`,
     ] : []),
-    `<script id="service-schema" type="application/ld+json">${JSON.stringify(serviceStructuredData(page.heading, page.description, path)).replace(/</g, '\\u003c')}</script>`,
+    ...(servicePage ? [
+      `<script id="service-schema" type="application/ld+json">${JSON.stringify(serviceStructuredData(servicePage.heading, servicePage.description, path)).replace(/</g, '\\u003c')}</script>`,
+    ] : []),
     '<noscript><style>.reveal{opacity:1!important;transform:none!important}.rise{animation:none!important}</style></noscript>',
   ].join('\n');
   html = html.replace('</head>', `${extra}\n</head>`);

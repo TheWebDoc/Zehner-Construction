@@ -39,9 +39,10 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'post',
         async handler(html, context) {
-          const pathname = (context.originalUrl ?? context.path).split('?')[0];
-          if (!context.server || !pathname.startsWith('/services/')) return html;
-          const { renderDocument } = await context.server.ssrLoadModule('/src/entry-server.tsx');
+          const pathname = (context.originalUrl ?? context.path).split('?')[0].replace(/\/$/, '') || '/';
+          if (!context.server) return html;
+          const { renderDocument, publicRoutes } = await context.server.ssrLoadModule('/src/entry-server.tsx');
+          if (!publicRoutes.includes(pathname)) return html;
           return renderDocument(html, pathname);
         },
       },
