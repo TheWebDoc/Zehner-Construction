@@ -27,7 +27,7 @@ export const blogIndexSeo = {
 const homeRenovationsGuide: BlogPost = {
   slug: 'home-renovations-kelowna-planning-guide',
   title: 'Home Renovations Kelowna: A Practical Planning Guide',
-  seoTitle: 'Home Renovations Kelowna: A Practical Planning Guide | Zehner Construction',
+  seoTitle: 'Kelowna Renovation Planning Guide | Zehner Construction',
   description: 'Plan your Kelowna home renovation with confidence: set priorities, build a realistic budget, account for Okanagan climate, plan layout first and choose durable materials.',
   excerpt: 'Clear goals, a realistic budget, layout decisions before finishes, and materials chosen for real life. A step-by-step way to plan a renovation that suits your Kelowna home.',
   eyebrow: 'Planning guide',
