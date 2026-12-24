@@ -1,4 +1,4 @@
 export const homePageSeo = {
-  title: 'Zehner Construction Solutions — Renovations & Custom Carpentry, Kelowna BC',
+  title: 'Kelowna Renovations & Custom Carpentry | Zehner Construction',
   description: 'Home renovations, custom carpentry and furniture, decks, roofing, fencing, and property maintenance for homeowners in Kelowna and the Okanagan Valley.',
 };
