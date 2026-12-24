@@ -5,11 +5,11 @@ export const pageMeta: Record<string, { title: string; description: string }> = 
   '/': homePageSeo,
   '/blog': blogIndexSeo,
   '/services': {
-    title: 'Services — Renovations, Carpentry, Decks & Roofing | Zehner Construction',
+    title: 'Construction Services in Kelowna | Zehner Construction',
     description: 'Home renovations, custom carpentry and furniture, decks and fencing, roofing and exterior, and repairs and property maintenance in Kelowna and the Okanagan.',
   },
   '/about': {
-    title: 'About — Skilled Hands, Honest Work | Zehner Construction Solutions',
+    title: 'Kelowna Construction Company | Zehner Construction',
     description: 'A Kelowna-based residential construction and carpentry company serving homeowners throughout the Okanagan Valley.',
   },
   '/contact': {
