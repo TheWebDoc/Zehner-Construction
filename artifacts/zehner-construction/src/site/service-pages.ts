@@ -144,7 +144,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'custom-carpentry',
-    title: 'Custom Carpentry & Furniture in Kelowna | Tables & Built-ins',
+    title: 'Custom Carpentry in Kelowna | Zehner Construction',
     description: 'Custom carpentry and furniture in Kelowna: dining tables, built-in cabinetry, countertops and finish carpentry designed for your space and built to be used.',
     heading: 'Custom Carpentry & Furniture in Kelowna',
     service: 'Custom Carpentry / Furniture',
@@ -223,7 +223,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'fencing-gates',
-    title: 'Fencing & Gates in Kelowna | Privacy Fences & Custom Gates',
+    title: 'Fencing & Custom Gates in Kelowna | Zehner Construction',
     description: 'Fence and gate construction in Kelowna: privacy fences, replacements and gates that close properly, with practical advice on layout, slopes and lot lines.',
     heading: 'Fencing & Gates in Kelowna',
     service: 'Fencing & Gates',
@@ -262,7 +262,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'roofing-exterior',
-    title: 'Roofing & Exterior Upgrades in Kelowna | Repairs & Replacement',
+    title: 'Kelowna Roofing & Exterior Repairs | Zehner Construction',
     description: 'Residential roofing repairs, roof replacement and exterior upgrades in Kelowna, with practical guidance on inspection, Okanagan weather and timing your project.',
     heading: 'Roofing & Exterior Work in Kelowna',
     service: 'Roofing',
